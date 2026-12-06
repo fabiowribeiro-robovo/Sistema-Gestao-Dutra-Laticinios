@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All UI copy is in Brazilian Portuguese; code identifiers stay in English. Why: the app's users are Brazilian.
+- Signed-in pages live under `src/routes/_authenticated/` and read/write through the browser Supabase client with RLS (`src/lib/db.ts`); every table is owner-scoped by `user_id = auth.uid()`. Why: no server-side privileges are needed.
+- Cross-table effects (stock changes, receivable created by a sale, vehicle km) run in database triggers, never in client code. Why: keeps them atomic.
+- Cadastro screens are built from `ResourceTable` + `EntityDialog` field configs (`src/components/`). Why: one consistent form/table behaviour.
+- Money/date maths for the dashboard lives in `src/lib/finance.ts` as pure functions with tests in `src/test/`. Why: the projection rules are business rules.
